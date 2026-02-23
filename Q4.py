@@ -1,62 +1,54 @@
-# THEORY & COMPLEXITY ANALYSIS:
-# -----------------------------
-# 1. Recurrence Relation: T(n) = 2T(n-1) + 1
-# 2. Time Complexity: O(2ⁿ) - Exponential
-#    - Every additional disk doubles the number of moves required.
-# 3. Space Complexity: O(n) - Linear
-#    - Based on the maximum depth of the recursion stack.
+# Recurrence Relation
+# T(n) = T(n/2) + O(1)
+# Explanation of Recurrence
+# At each step, the array size becomes half.
+# n → n/2 → n/4 → ... → 1
+# Number of steps = log n
+# Time Complexity
+# O(log n)
+# Space Complexity
+# O(log n)
 
-# MANUAL TRACE FOR N = 3 (A=Source, B=Aux, C=Dest):
-# -------------------------------------------------
-# Step 1: Move Disk 1 from A to C
-# Step 2: Move Disk 2 from A to B
-# Step 3: Move Disk 1 from C to B
-# Step 4: Move Disk 3 from A to C  <-- Midpoint (Largest Disk)
-# Step 5: Move Disk 1 from B to A
-# Step 6: Move Disk 2 from B to C
-# Step 7: Move Disk 1 from A to C
+def binary_search(arr, key, low, high): 
+
+    # Base Case: element not found
+    if low > high:
+        return -1
+
+    # Find middle index
+    mid = (low + high) // 2
+
+    # If element found
+    if arr[mid] == key:
+        return mid
+
+    # If key is smaller → search left half
+    elif key < arr[mid]:
+        return binary_search(arr, key, low, mid - 1)
+
+    # If key is greater → search right half
+    else:
+        return binary_search(arr, key, mid + 1, high)
 
 
 
+# Main Program
 
-def solve_hanoi(n, src, aux, dest, move_count=[0]):
-    # Solves Hanoi and tracks steps.
-    # Using a list for move_count to keep it mutable across recursive calls.
-    
-    if n == 1:
-        move_count[0] += 1
-        print(f"Step {move_count[0]}: Move Disk 1 from {src} to {dest}")
-        return
+n = int(input("Enter number of elements: "))
 
-    # Move n-1 disks from Source to Aux
-    solve_hanoi(n - 1, src, dest, aux, move_count)
+arr = []
+print("Enter elements in sorted order:")
+for i in range(n):
+    arr.append(int(input()))
 
-    # Move the actual nth disk
-    move_count[0] += 1
-    print(f"Step {move_count[0]}: Move Disk {n} from {src} to {dest}")
+key = int(input("Enter element to search: "))
 
-    # Move n-1 disks from Aux to Dest
-    solve_hanoi(n - 1, aux, src, dest, move_count)
+result = binary_search(arr, key, 0, n-1)
 
-def main():
-    print("=== TOWER OF HANOI RECURSIVE SOLVER ===")
-    try:
-        n = int(input("Enter number of disks: "))
-        if n < 1:
-            print("Please enter a positive integer.")
-            return
+if result != -1:
+    print("Element found at index:", result)
+else:
+    print("Element not found")
 
-        print(f"\nSolution for {n} disks:")
-        print("-" * 35)
-        
-        counter = [0]
-        solve_hanoi(n, 'Peg A', 'Peg B', 'Peg C', counter)
-        
-        print("-" * 35)
-        print(f"Total Moves (2^{n} - 1) = {counter[0]}")
-        
-    except ValueError:
-        print("Invalid input. Please enter a number.")
-
-if __name__ == "__main__":
-    main()
+print("Time Complexity: O(log n)")
+print("Space Complexity: O(log n)")

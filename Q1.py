@@ -1,44 +1,70 @@
-def get_factorial(n):
-    """Recursive Factorial: Time O(n)"""
-    if n <= 1:
+def factorial(n):
+    # Reject negative input
+    if n < 0:
+        return "Invalid Input! Factorial not defined for negative numbers."
+    
+    # Base Case
+    if n == 0 or n == 1:
         return 1
-    return n * get_factorial(n - 1)
+    
+    # Recursive Case
+    return n * factorial(n - 1)
+naive_calls = 0 
 
 def fib_naive(n):
-    """Naive Fibonacci: Time O(2^n)"""
+    global naive_calls
+    naive_calls += 1
+
     if n <= 1:
         return n
-    return fib_naive(n - 1) + fib_naive(n - 2)
+    
+    return fib_naive(n-1) + fib_naive(n-2)
 
-def fib_memoized(n, memo=None):
-    """Memoized Fibonacci: Time O(n)"""
-    if memo is None:
-        memo = {}
+
+# Memoized Fibonacci
+memo_calls = 0
+
+def fib_memo(n, memo={}):
+    global memo_calls
+    memo_calls += 1
+
     if n in memo:
         return memo[n]
+
     if n <= 1:
+        memo[n] = n
         return n
-    memo[n] = fib_memoized(n - 1, memo) + fib_memoized(n - 2, memo)
+
+    memo[n] = fib_memo(n-1, memo) + fib_memo(n-2, memo)
     return memo[n]
 
-def main():
-    print("--- PART 1: RECURSION ---")
-    
-    # Taking user input instead of fixed numbers
-    val = int(input("Enter a number to calculate Factorial and Fibonacci: "))
 
-    # 1. Factorial
-    print(f"\nFactorial of {val}: {get_factorial(val)}")
-    
-    # 2. Fibonacci Comparison
-    print(f"\nComputing Fibonacci({val})...")
-    print(f"Memoized Result (Fast): {fib_memoized(val)}")
-    
-    # Warning for Naive: If val is too high (e.g., > 35), it will freeze the computer
-    if val > 30:
-        print("Note: Skipping Naive version for high input to avoid system hang.")
-    else:
-        print(f"Naive Result (Slow):  {fib_naive(val)}")
 
-if __name__ == "__main__":
-    main() 
+# Main Execution
+
+n = int(input("Enter value of n: "))
+
+# Reset counters
+naive_calls = 0
+memo_calls = 0
+
+print("--- Naive Fibonacci ---")
+result_naive = fib_naive(n)
+print("Fibonacci Value:", result_naive)
+print("Naive Function Calls:", naive_calls)
+
+print("--- Memoized Fibonacci ---")
+result_memo = fib_memo(n)
+print("Fibonacci Value:", result_memo)
+print("Memoized Function Calls:", memo_calls)
+
+print("Time Complexity:")
+print("Naive Fibonacci → O(2^n)")
+print("Reason: Repeated subproblems")
+
+print("Memoized Fibonacci → O(n)")
+print("Reason: Each value computed only once")
+
+print("Space Complexity:")
+print("Naive → O(n) (recursion stack)")
+print("Memoized → O(n) (recursion stack + memo storage)")
